@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b45309" />
+  <meta name="description" content="Life Concepts Lab: Class 1 to 10 real-life STEM application lab connecting Math, Physics, Chemistry, and Biology through daily scenarios, concept maps, mini challenges, and safe activities." />
+  <title>Life Concepts Lab — Real-Life STEM Applications</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #f7f4ed;
+      --surface: rgba(255,255,255,.82);
+      --surface-solid: #ffffff;
+      --ink: #1f2937;
+      --muted: #667085;
+      --line: #e6dfd1;
+      --brand: #b45309;
+      --brand-2: #2563eb;
+      --brand-3: #0f766e;
+      --brand-4: #16a34a;
+      --brand-5: #7c3aed;
+      --soft-orange: #fff3dd;
+      --soft-blue: #eaf0ff;
+      --soft-green: #eafaf3;
+      --soft-violet: #f2edff;
+      --soft-red: #fff1f1;
+      --deep: #111827;
+      --shadow: 0 22px 55px rgba(31,41,55,.10);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 4% 4%, rgba(245,158,11,.20), transparent 32%),
+        radial-gradient(circle at 96% 12%, rgba(37,99,235,.14), transparent 30%),
+        radial-gradient(circle at 80% 90%, rgba(22,163,74,.14), transparent 28%),
+        linear-gradient(180deg, #fffaf0 0%, var(--bg) 100%);
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .skip-link { position: absolute; left: -999px; top: 12px; background: var(--deep); color: #fff; padding: 10px 14px; border-radius: 999px; z-index: 30; }
+    .skip-link:focus { left: 12px; }
+    .app-shell { max-width: 1480px; margin: 0 auto; padding: 24px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 12px 16px; margin-bottom: 18px;
+      background: rgba(255,255,255,.74); border: 1px solid var(--line); border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(30,41,59,.07); backdrop-filter: blur(16px);
+      position: sticky; top: 12px; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 220px; }
+    .brand-mark { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 16px; background: linear-gradient(135deg, #b45309, #f59e0b); color: white; font-size: 24px; box-shadow: 0 14px 25px rgba(180,83,9,.24); }
+    .brand-copy strong { display:block; letter-spacing: -.03em; }
+    .brand-copy small { color: var(--muted); font-weight: 700; }
+    .toplinks { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .toplinks a, .ghost-btn {
+      text-decoration: none; border: 1px solid var(--line); background: rgba(255,255,255,.68); padding: 9px 12px; border-radius: 999px; color: #394150; font-size: 13px; font-weight: 850;
+    }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(330px, .8fr); gap: 22px;
+      align-items: stretch; padding: 28px; border-radius: 34px;
+      background: rgba(255,255,255,.76); border: 1px solid rgba(230,223,209,.86);
+      box-shadow: var(--shadow); backdrop-filter: blur(18px); overflow: hidden; position: relative;
+    }
+    .hero:before { content:""; position:absolute; width: 520px; height: 520px; right: -180px; top: -230px; border-radius: 50%; background: radial-gradient(circle, rgba(245,158,11,.25), rgba(37,99,235,.12), transparent 68%); }
+    .hero > * { position: relative; z-index: 1; }
+    .eyebrow { display:flex; flex-wrap: wrap; gap: 8px; align-items:center; margin-bottom: 14px; }
+    .pill { display:inline-flex; align-items:center; gap: 7px; padding: 7px 11px; border-radius: 999px; background: var(--soft-orange); border: 1px solid #ffe0a3; color: #7a3d00; font-size: 12px; font-weight: 900; letter-spacing: .02em; }
+    .pill.blue { background: var(--soft-blue); border-color:#d9e3ff; color:#1e3a8a; }
+    .pill.green { background: var(--soft-green); border-color:#c7f0dc; color:#0b5f41; }
+    .pill.violet { background: var(--soft-violet); border-color:#ddd0ff; color:#4c1d95; }
+    h1 { margin:0; font-size: clamp(38px, 5vw, 74px); line-height: .95; letter-spacing: -.065em; }
+    h1 span { color: var(--brand); }
+    .hero-copy { margin: 18px 0 0; color: var(--muted); font-size: 18px; line-height: 1.65; max-width: 940px; }
+    .hero-actions { display:flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .primary-btn, .secondary-btn {
+      border: 0; border-radius: 999px; padding: 12px 16px; font-weight: 950; box-shadow: 0 12px 26px rgba(31,41,55,.08);
+    }
+    .primary-btn { color: #fff; background: linear-gradient(135deg, var(--brand), #f59e0b); }
+    .secondary-btn { color: #253047; background: #fff; border: 1px solid var(--line); }
+    .hero-card {
+      min-height: 292px; border-radius: 28px; color: #fff; padding: 20px;
+      background:
+        radial-gradient(circle at 90% 5%, rgba(245,158,11,.35), transparent 42%),
+        linear-gradient(135deg, #111827, #27364e);
+      display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;
+    }
+    .hero-card h2 { margin: 0 0 8px; font-size: 25px; letter-spacing: -.03em; }
+    .hero-card p { margin: 0; color: rgba(255,255,255,.76); line-height: 1.55; }
+    .flow-mini { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 18px; }
+    .flow-mini div { padding: 11px; border-radius: 16px; border:1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.08); font-size: 12px; font-weight: 850; color: rgba(255,255,255,.9); }
+    .suite-strip {
+      display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; margin-top: 18px;
+    }
+    .suite-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 14px; box-shadow: 0 12px 30px rgba(31,41,55,.06); }
+    .suite-card strong { display:block; margin-bottom: 4px; letter-spacing:-.02em; }
+    .suite-card small { color: var(--muted); line-height: 1.4; display:block; }
+    .layout { display:grid; grid-template-columns: 360px minmax(0,1fr); gap: 22px; margin-top: 22px; align-items:start; }
+    aside, .panel, .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-xl); box-shadow: 0 16px 42px rgba(31,41,55,.07); backdrop-filter: blur(16px); }
+    aside { padding: 18px; position: sticky; top: 92px; max-height: calc(100vh - 112px); overflow:auto; }
+    .section-title { display:flex; align-items:flex-start; justify-content:space-between; gap: 12px; margin-bottom: 12px; }
+    .section-title h2, .section-title h3 { margin:0; letter-spacing:-.04em; }
+    .section-title p { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .control-group { margin: 16px 0; }
+    .control-label { display:block; color: #344054; font-weight: 900; margin-bottom: 8px; font-size: 13px; }
+    .segmented { display:flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 11px; color: #475467; font-weight: 900; font-size: 12px; }
+    .filter-btn.active { background: #111827; color: #fff; border-color: #111827; }
+    .search { width:100%; border:1px solid var(--line); border-radius: 16px; padding: 12px 13px; background:#fff; color:var(--ink); outline:none; }
+    .module-list { display:grid; gap: 10px; margin-top: 14px; }
+    .module-card { border:1px solid var(--line); background:#fff; border-radius: 20px; padding: 13px; text-align:left; transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+    .module-card:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(31,41,55,.09); }
+    .module-card.active { border-color: rgba(180,83,9,.55); box-shadow: 0 0 0 4px rgba(245,158,11,.14); }
+    .module-card-top { display:flex; gap: 10px; align-items:flex-start; }
+    .module-icon { width: 42px; height: 42px; flex:0 0 auto; border-radius: 16px; display:grid; place-items:center; background: var(--soft-orange); font-size: 22px; }
+    .module-card h4 { margin:0; letter-spacing:-.025em; font-size: 15px; }
+    .module-card p { margin: 4px 0 0; color: var(--muted); line-height: 1.38; font-size: 12px; }
+    .tag-row { display:flex; flex-wrap:wrap; gap: 5px; margin-top: 10px; }
+    .tag { border-radius:999px; padding: 4px 8px; font-size: 11px; font-weight: 900; background:#f2f4f7; color:#475467; }
+    .tag.math { background:#eaf0ff; color:#1e3a8a; }
+    .tag.physics { background:#fff3dd; color:#92400e; }
+    .tag.chemistry { background:#f2edff; color:#5b21b6; }
+    .tag.biology { background:#eafaf3; color:#047857; }
+    .content { display:grid; gap: 22px; }
+    .panel { padding: 22px; }
+    .module-hero { display:grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items:stretch; }
+    .scenario-badge { display:inline-flex; align-items:center; gap: 7px; padding: 8px 11px; border-radius:999px; background: var(--soft-orange); color:#7a3d00; font-weight:950; font-size: 12px; border:1px solid #ffe0a3; }
+    .module-title { display:flex; gap: 14px; align-items:center; margin-top: 12px; }
+    .module-title .big-icon { width: 72px; height:72px; display:grid; place-items:center; border-radius:24px; background: linear-gradient(135deg, #fff7ed, #ffedd5); font-size: 40px; border:1px solid #fed7aa; }
+    .module-title h2 { margin:0; font-size: clamp(30px, 4vw, 54px); line-height:1; letter-spacing:-.06em; }
+    .hook { margin: 14px 0 0; color: #475467; font-size: 18px; line-height:1.55; }
+    .big-idea { margin-top: 14px; padding: 14px; border-radius: 18px; background: #fff8ed; border: 1px solid #fed7aa; color:#63340a; line-height:1.55; }
+    .life-board { border-radius: 24px; background: linear-gradient(135deg,#111827,#344054); color:#fff; padding:18px; min-height: 290px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; position:relative; }
+    .life-board:after { content:""; position:absolute; width:220px; height:220px; border-radius:50%; right:-80px; top:-70px; background:rgba(245,158,11,.22); }
+    .life-board > * { position:relative; z-index:1; }
+    .life-board .scene { display:flex; align-items:center; gap: 12px; }
+    .life-board .scene-icon { width: 72px; height:72px; border-radius:24px; display:grid; place-items:center; background:rgba(255,255,255,.12); font-size: 42px; }
+    .life-board h3 { margin:0; font-size:23px; letter-spacing:-.03em; }
+    .life-board p { margin:7px 0 0; color: rgba(255,255,255,.75); line-height:1.45; }
+    .board-links { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:8px; margin-top:16px; }
+    .board-link { border:1px solid rgba(255,255,255,.13); background:rgba(255,255,255,.08); border-radius:15px; padding:10px; font-size:12px; font-weight:850; color:rgba(255,255,255,.9); }
+    .concept-map { display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
+    .map-node { position:relative; padding: 14px; min-height: 112px; border-radius: 20px; background:#fff; border:1px solid var(--line); box-shadow: 0 10px 25px rgba(31,41,55,.05); }
+    .map-node:not(:last-child):after { content:"→"; position:absolute; right:-14px; top:42%; color:#b45309; font-weight:1000; z-index:2; }
+    .map-node small { display:block; color:#b45309; font-weight:1000; margin-bottom:8px; }
+    .map-node strong { display:block; line-height:1.25; letter-spacing:-.02em; }
+    .lens-grid { display:grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+    .lens-card { background:#fff; border:1px solid var(--line); border-radius: 22px; padding: 15px; min-height: 162px; }
+    .lens-card h4 { display:flex; align-items:center; gap: 8px; margin:0 0 9px; letter-spacing:-.025em; }
+    .lens-card p { margin:0; color:#475467; line-height:1.5; font-size:14px; }
+    .lens-card.math { border-color:#c7d2fe; background:#f8faff; }
+    .lens-card.physics { border-color:#fed7aa; background:#fffaf3; }
+    .lens-card.chemistry { border-color:#ddd6fe; background:#fbf9ff; }
+    .lens-card.biology { border-color:#bbf7d0; background:#f7fff9; }
+    .two-col { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+    .callout { border:1px solid var(--line); background:#fff; border-radius:22px; padding:16px; }
+    .callout h3 { margin:0 0 10px; letter-spacing:-.03em; }
+    .where-list { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin:0; padding:0; list-style:none; }
+    .where-list li { border-radius:15px; background:#f9fafb; border:1px solid #eaecf0; padding: 10px; color:#475467; font-weight:750; font-size:13px; }
+    .activity-panel { display:grid; grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr); gap: 16px; align-items:stretch; }
+    .activity-card { background:#111827; color:#fff; border-radius: 24px; padding: 18px; }
+    .activity-card h3 { margin:0 0 8px; font-size: 24px; letter-spacing:-.04em; }
+    .activity-card p { color:rgba(255,255,255,.73); line-height:1.55; }
+    .result-meter { margin-top: 16px; min-height: 116px; border:1px solid rgba(255,255,255,.13); background:rgba(255,255,255,.08); border-radius:18px; padding:14px; }
+    .result-meter strong { display:block; font-size:20px; margin-bottom: 6px; }
+    .knob-card { background:#fff; border:1px solid var(--line); border-radius: 24px; padding: 18px; }
+    .range-row { display:grid; gap: 7px; margin-bottom: 18px; }
+    .range-head { display:flex; align-items:center; justify-content:space-between; gap: 12px; font-size:13px; font-weight:900; }
+    input[type="range"] { width:100%; accent-color: #b45309; }
+    .quiz-options { display:grid; gap:10px; }
+    .quiz-option { text-align:left; border:1px solid var(--line); background:#fff; border-radius: 16px; padding: 12px; font-weight:850; color:#344054; }
+    .quiz-option.correct { border-color:#16a34a; background:#ecfdf3; color:#047857; }
+    .quiz-option.wrong { border-color:#ef4444; background:#fff1f1; color:#991b1b; }
+    .feedback { margin-top: 12px; padding: 13px; border-radius: 16px; background:#f9fafb; border:1px solid #eaecf0; color:#475467; line-height:1.48; display:none; }
+    .feedback.show { display:block; }
+    .footer { margin-top: 24px; text-align:center; color:#667085; padding: 20px; font-size: 13px; }
+    .empty-state { padding: 20px; color: var(--muted); text-align:center; border:1px dashed var(--line); border-radius:20px; }
+    @media (max-width: 1120px) {
+      .hero, .module-hero, .activity-panel { grid-template-columns:1fr; }
+      .layout { grid-template-columns:1fr; }
+      aside { position:relative; top:0; max-height:none; }
+      .suite-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .concept-map, .lens-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .map-node:not(:last-child):after { display:none; }
+    }
+    @media (max-width: 680px) {
+      .app-shell { padding: 14px; }
+      .topbar { border-radius: 22px; align-items:flex-start; flex-direction:column; position:relative; top:0; }
+      .toplinks { justify-content:flex-start; }
+      .hero, .panel { padding: 18px; border-radius: 26px; }
+      .suite-strip, .concept-map, .lens-grid, .two-col, .where-list { grid-template-columns:1fr; }
+      .module-title { align-items:flex-start; flex-direction:column; }
+      .board-links { grid-template-columns:1fr; }
+    }
+    @media print {
+      .topbar, aside, .hero-actions { display:none; }
+      body { background:#fff; }
+      .layout, .hero, .module-hero, .activity-panel { display:block; }
+      .panel { box-shadow:none; break-inside:avoid; margin-bottom:16px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+  <div class="app-shell">
+    <header class="topbar" aria-label="Top navigation">
+      <a class="brand" href="#" aria-label="Life Concepts Lab home">
+        <span class="brand-mark">🌍</span>
+        <span class="brand-copy"><strong>Life Concepts Lab</strong><small>Class 1–10 · v1.0 stable</small></span>
+      </a>
+      <nav class="toplinks" aria-label="Page sections">
+        <a href="#explore">Explore</a>
+        <a href="#conceptMap">Concept Map</a>
+        <a href="#activity">Try</a>
+        <a href="#challenge">Challenge</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <span class="pill">🌍 Real-Life STEM</span>
+          <span class="pill blue">Math + Physics + Chemistry + Biology</span>
+          <span class="pill green">Class 1–10</span>
+          <span class="pill violet">GitHub Pages Ready</span>
+        </div>
+        <h1>Learn concepts through <span>daily life</span>.</h1>
+        <p class="hero-copy">This lab is the application layer of the STEM suite. Students first see a real situation, then discover how Math, Physics, Chemistry, and Biology work together inside it.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" onclick="document.querySelector('#explore').scrollIntoView({behavior:'smooth'})">Start exploring</button>
+          <button class="secondary-btn" onclick="selectModule('electricity-bill')">Open electricity example</button>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Learning flow summary">
+        <div>
+          <h2>Scenario-first learning</h2>
+          <p>Every module starts with a real question, then connects subject concepts, visualization, safe activity, decision challenge, and reflection.</p>
+        </div>
+        <div class="flow-mini">
+          <div>1 · Real-life situation</div>
+          <div>2 · Concept connection map</div>
+          <div>3 · Subject-wise lenses</div>
+          <div>4 · Try + mini challenge</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="suite-strip" aria-label="STEM suite structure">
+      <div class="suite-card"><strong>Math Lab</strong><small>Learn quantities, shapes, algebra, data, and reasoning.</small></div>
+      <div class="suite-card"><strong>Physics Lab</strong><small>Learn motion, force, light, electricity, heat, and energy.</small></div>
+      <div class="suite-card"><strong>Chemistry Lab</strong><small>Learn matter, mixtures, atoms, reactions, pH, and materials.</small></div>
+      <div class="suite-card"><strong>Biology Lab</strong><small>Learn life systems, plants, animals, body, health, and ecology.</small></div>
+      <div class="suite-card"><strong>Life Lab</strong><small>Apply all concepts to real homes, roads, gardens, kitchens, and cities.</small></div>
+    </section>
+
+    <div id="explore" class="layout">
+      <aside aria-label="Module explorer">
+        <div class="section-title">
+          <div>
+            <h2>Explorer</h2>
+            <p>Filter by class band or subject connection.</p>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="searchBox">Search scenario</label>
+          <input id="searchBox" class="search" type="search" placeholder="Try: water, road, plant, electricity..." />
+        </div>
+        <div class="control-group">
+          <span class="control-label">Class band</span>
+          <div id="bandFilters" class="segmented"></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Subject lens</span>
+          <div id="subjectFilters" class="segmented"></div>
+        </div>
+        <div class="section-title" style="margin-top:16px;">
+          <div>
+            <h3>Scenarios</h3>
+            <p id="countText">Loading modules...</p>
+          </div>
+        </div>
+        <div id="moduleList" class="module-list"></div>
+      </aside>
+
+      <main id="mainContent" class="content" tabindex="-1">
+        <section id="moduleDetail" class="panel" aria-live="polite"></section>
+        <section id="conceptMap" class="panel"></section>
+        <section id="subjectLenses" class="panel"></section>
+        <section id="activity" class="panel"></section>
+        <section id="challenge" class="panel"></section>
+        <section id="realWorld" class="panel"></section>
+      </main>
+    </div>
+    <footer class="footer"><strong>Life Concepts Lab v1.0 stable</strong> · Real-life STEM application lab for Class 1–10 · Static, offline-friendly, and GitHub Pages ready.</footer>
+  </div>
+
+  <script>
+    const MODULES = [{"id": "lemonade-ratio-dissolving", "title": "Making Lemonade", "icon": "🍋", "band": "1-3", "place": "Kitchen", "level": "Foundation", "hook": "Why does more sugar make lemonade sweeter, and why does stirring help it disappear?", "subjects": ["Math", "Physics", "Chemistry", "Biology"], "bigIdea": "A simple drink becomes a complete STEM story: measurement controls taste, stirring helps mixing, sugar dissolves in water, and the tongue senses sweet and sour.", "story": "You add lemon juice, water, sugar, and ice. If the ratio changes, the taste changes. If the water is warmer or you stir faster, sugar dissolves more quickly.", "flow": ["Ingredients", "Measure ratio", "Dissolve + mix", "Taste + adjust", "Serve safely"], "concepts": {"Math": "Counting spoons, comparing quantities, ratio of lemon:sugar:water.", "Physics": "Stirring, cooling by ice, temperature change.", "Chemistry": "Sugar dissolves; lemon juice is acidic; mixture becomes uniform.", "Biology": "Taste buds sense sweet and sour; water supports hydration."}, "where": ["Juice shops", "Cooking recipes", "ORS preparation", "Measuring medicine syrup", "Making tea or sherbet"], "activity": {"title": "Balance the taste", "prompt": "Change sugar and lemon. Predict whether the drink becomes sweeter, sourer, or balanced.", "knobs": [{"label": "Sugar spoons", "min": 0, "max": 6, "value": 3, "unit": "spoons"}, {"label": "Lemon spoons", "min": 0, "max": 6, "value": 2, "unit": "spoons"}], "rule": "lemonade"}, "challenge": {"question": "Which action helps sugar dissolve faster?", "options": ["Keep the glass still", "Use colder water only", "Stir the drink", "Add more ice first"], "answer": 2, "explain": "Stirring moves water around sugar crystals, helping sugar particles spread through the water faster."}, "experiment": "Use two glasses of water. Add one spoon of sugar to each. Stir one glass and leave the other still. Observe which clears first. Do not use hot water without adult help.", "links": ["Math: measurement and ratio", "Chemistry: mixtures and solutions", "Physics: heat and motion", "Biology: sense organs and digestion"]}, {"id": "ice-melting", "title": "Why Ice Melts", "icon": "🧊", "band": "1-3", "place": "Home", "level": "Foundation", "hook": "Why does ice become water when it is kept outside the freezer?", "subjects": ["Physics", "Chemistry", "Math"], "bigIdea": "Ice melts because it takes heat from the surroundings. The same material, water, can exist as solid ice or liquid water depending on temperature.", "story": "An ice cube on a plate slowly changes shape. It becomes smaller, then turns into water. The room gives heat to the ice.", "flow": ["Ice cube", "Heat from room", "Particles move more", "Solid becomes liquid", "Water spreads"], "concepts": {"Math": "Compare time taken to melt in shade and sunlight.", "Physics": "Heat transfer from warmer surroundings to colder ice.", "Chemistry": "Change of state: solid water becomes liquid water; no new substance forms.", "Biology": "Cold things can affect skin; handle ice briefly and safely."}, "where": ["Freezer", "Cold drinks", "Ice cream melting", "Snow in mountains", "Cooling lunch boxes"], "activity": {"title": "Melting speed predictor", "prompt": "Change warmth and cube size. Predict melting speed.", "knobs": [{"label": "Room warmth", "min": 1, "max": 10, "value": 5, "unit": "level"}, {"label": "Ice size", "min": 1, "max": 10, "value": 6, "unit": "size"}], "rule": "ice"}, "challenge": {"question": "What happens faster on a warm sunny day?", "options": ["Ice melts slower", "Ice melts faster", "Ice becomes salt", "Ice becomes air immediately"], "answer": 1, "explain": "Higher surrounding temperature transfers heat to ice faster, so melting speeds up."}, "experiment": "Place one ice cube in shade and one near sunlight on separate plates. Compare safely without touching electrical devices or slippery floors.", "links": ["Physics: heat", "Chemistry: states of matter", "Math: time comparison"]}, {"id": "plant-growth", "title": "Growing a Plant", "icon": "🌱", "band": "1-3", "place": "Garden", "level": "Foundation", "hook": "Why does a plant grow better when it gets sunlight, water, and good soil?", "subjects": ["Biology", "Math", "Chemistry", "Physics"], "bigIdea": "A plant uses light, water, air, and minerals to grow. Measuring height each week turns observation into data.", "story": "Two seeds are planted. One gets sunlight and measured water. The other is kept dark or dry. Their growth becomes different.", "flow": ["Seed", "Water + soil", "Sunlight", "Leaves make food", "Growth measured"], "concepts": {"Math": "Measure height, count leaves, make a weekly growth table.", "Physics": "Light reaches leaves; water moves through the plant.", "Chemistry": "Minerals in soil and carbon dioxide from air help plant processes.", "Biology": "Roots absorb water; leaves perform photosynthesis; stems support the plant."}, "where": ["Home garden", "Farming", "Terrace gardening", "Forests", "School science corners"], "activity": {"title": "Growth condition explorer", "prompt": "Adjust sunlight and water. Find a healthy range.", "knobs": [{"label": "Sunlight", "min": 0, "max": 10, "value": 7, "unit": "level"}, {"label": "Water", "min": 0, "max": 10, "value": 6, "unit": "level"}], "rule": "plant"}, "challenge": {"question": "Which combination is usually best for many small plants?", "options": ["No light and too much water", "Enough sunlight and measured water", "Only dry soil", "Keep it in a closed box"], "answer": 1, "explain": "Most plants need light and water, but excess water can damage roots. Balanced care supports growth."}, "experiment": "Grow two similar seeds. Keep notes on water, sunlight, height, and leaves for two weeks. Do not taste any plant unless an adult confirms it is edible.", "links": ["Biology: plant parts and photosynthesis", "Math: measurement and data", "Chemistry: nutrients", "Physics: light"]}, {"id": "shadow-day", "title": "Changing Shadows", "icon": "🌤️", "band": "1-3", "place": "Playground", "level": "Foundation", "hook": "Why is your shadow long in the morning and shorter around noon?", "subjects": ["Physics", "Math"], "bigIdea": "A shadow forms when an object blocks light. The shadow changes because the Sun appears at different positions in the sky.", "story": "A stick in the ground casts a long shadow in the morning, a short shadow near noon, and a long shadow again in the evening.", "flow": ["Sunlight", "Object blocks light", "Shadow forms", "Sun angle changes", "Shadow length changes"], "concepts": {"Math": "Measure shadow length and compare morning, noon, and evening.", "Physics": "Light travels in straight lines; blocked light creates a shadow.", "Chemistry": "No main chemistry concept here; the focus is light behavior.", "Biology": "Humans use shadows and shade to avoid excess heat and sunlight."}, "where": ["Sundials", "Tree shade", "Building design", "Solar panel placement", "Outdoor games"], "activity": {"title": "Sun angle simulator", "prompt": "Change Sun height. Observe expected shadow length.", "knobs": [{"label": "Sun height", "min": 1, "max": 10, "value": 6, "unit": "level"}, {"label": "Object height", "min": 1, "max": 10, "value": 5, "unit": "height"}], "rule": "shadow"}, "challenge": {"question": "When is a shadow usually shortest?", "options": ["Early morning", "Around noon", "Late evening", "Midnight"], "answer": 1, "explain": "When the Sun is high in the sky, light falls more directly and the shadow is shorter."}, "experiment": "Place a pencil upright in sunlight. Mark the shadow length at different times. Never look directly at the Sun.", "links": ["Physics: light and shadows", "Math: length measurement", "Environment: sun and shade"]}, {"id": "bicycle-riding", "title": "Bicycle Riding", "icon": "🚲", "band": "4-5", "place": "Road", "level": "Bridge", "hook": "Why does a bicycle move, stop, balance, and become harder to pedal uphill?", "subjects": ["Physics", "Biology", "Math"], "bigIdea": "Cycling combines force, friction, balance, rotation, energy from food, and simple measurement of distance and speed.", "story": "You push the pedal. The chain turns the wheel. Tyres grip the road. Brakes use friction. Your muscles use energy, especially uphill.", "flow": ["Muscle push", "Pedal rotates", "Wheel turns", "Road friction grips", "Bike moves or stops"], "concepts": {"Math": "Distance, time, speed, slope comparison.", "Physics": "Force, friction, rotation, balance, braking.", "Chemistry": "Energy in food is converted through body chemistry.", "Biology": "Muscles, breathing, heart rate, fatigue."}, "where": ["School commute", "Gear cycles", "Motorcycles", "Wheelchairs", "Fitness tracking"], "activity": {"title": "Ride effort explorer", "prompt": "Change slope and bag weight. Estimate effort.", "knobs": [{"label": "Slope", "min": 0, "max": 10, "value": 3, "unit": "level"}, {"label": "Bag weight", "min": 0, "max": 10, "value": 2, "unit": "kg"}], "rule": "bicycle"}, "challenge": {"question": "Which change usually makes uphill cycling easier?", "options": ["Carry a heavier bag", "Use a lower gear", "Deflate the tyres completely", "Brake continuously"], "answer": 1, "explain": "A lower gear reduces the force needed per pedal push, though you may pedal more times."}, "experiment": "Measure how long it takes to cycle or walk a short safe distance on flat ground. Compare with a gentle slope only under adult supervision and safe traffic conditions.", "links": ["Physics: force and friction", "Math: speed", "Biology: muscles", "Chemistry: food energy"]}, {"id": "boiling-water", "title": "Boiling Water", "icon": "♨️", "band": "4-5", "place": "Kitchen", "level": "Bridge", "hook": "Why does water bubble when heated, and why should we be careful around steam?", "subjects": ["Physics", "Chemistry", "Math", "Biology"], "bigIdea": "Heating gives water particles more energy. At boiling, liquid water changes into water vapour. Steam can burn skin, so safety matters.", "story": "A pot of water warms slowly, then small bubbles appear, then strong bubbling begins. The temperature and state are changing.", "flow": ["Heat source", "Water warms", "Particles move faster", "Boiling starts", "Steam rises"], "concepts": {"Math": "Read temperature, compare heating time, estimate volume.", "Physics": "Heat transfer and energy movement.", "Chemistry": "Change of state from liquid to gas; water remains H₂O.", "Biology": "Skin can be injured by hot water or steam."}, "where": ["Cooking rice", "Making tea", "Sterilizing water", "Steam engines", "Cloud formation basics"], "activity": {"title": "Heating predictor", "prompt": "Change heat and water amount. Predict time to boil.", "knobs": [{"label": "Heat level", "min": 1, "max": 10, "value": 6, "unit": "level"}, {"label": "Water amount", "min": 1, "max": 10, "value": 5, "unit": "cups"}], "rule": "boiling"}, "challenge": {"question": "What generally boils faster?", "options": ["Less water with same heat", "More water with same heat", "Water kept in freezer", "Water without any heat"], "answer": 0, "explain": "Less water needs less total heat energy to reach boiling, assuming the same heating conditions."}, "experiment": "Observe boiling only with an adult. Stand away from steam, handles, and hot vessels. Do not perform unsupervised heating experiments.", "links": ["Physics: heat", "Chemistry: state changes", "Math: temperature and time", "Biology: safety"]}, {"id": "water-filter", "title": "Clean Water Filter", "icon": "💧", "band": "6-8", "place": "Home + Community", "level": "Explorer", "hook": "How can dirty-looking water become clearer through settling and filtration?", "subjects": ["Chemistry", "Physics", "Biology", "Math"], "bigIdea": "Filtration separates particles by size, settling uses gravity, and boiling or disinfection targets microbes. Clear water is not always biologically safe.", "story": "Muddy water is left still. Heavy particles settle. It is passed through cloth, sand, or gravel. It may look clear but can still contain microbes.", "flow": ["Muddy water", "Settling", "Filtration", "Disinfection needed", "Safer use decision"], "concepts": {"Math": "Measure volume filtered per minute and compare clarity scores.", "Physics": "Gravity settling and particle movement through filter layers.", "Chemistry": "Mixtures, suspension, dissolved substances, purification limits.", "Biology": "Microbes can remain even when water looks clear."}, "where": ["Home filters", "Municipal water treatment", "Camping filters", "Rainwater harvesting", "Aquariums"], "activity": {"title": "Filter design explorer", "prompt": "Change filter layers and dirt level. Predict clarity.", "knobs": [{"label": "Filter layers", "min": 1, "max": 5, "value": 3, "unit": "layers"}, {"label": "Dirt level", "min": 1, "max": 10, "value": 6, "unit": "level"}], "rule": "filter"}, "challenge": {"question": "Why is clear water not always safe to drink?", "options": ["It may still contain microbes", "Clear water is always poison", "Particles become invisible gold", "Water stops being water"], "answer": 0, "explain": "Tiny microbes may remain even after visible dirt is removed. Drinking safety needs proper purification."}, "experiment": "Build a demonstration filter with gravel, sand, and cloth for muddy water observation only. Do not drink the filtered water unless an adult uses proper purification methods.", "links": ["Chemistry: mixtures", "Physics: gravity and particle size", "Biology: microbes", "Math: rate and volume"]}, {"id": "pressure-cooker", "title": "Pressure Cooker", "icon": "🍲", "band": "6-8", "place": "Kitchen", "level": "Explorer", "hook": "Why does a pressure cooker cook dal or rice faster than an open pot?", "subjects": ["Physics", "Chemistry", "Biology", "Math"], "bigIdea": "A sealed cooker increases pressure. Higher pressure raises the boiling temperature of water, so food receives hotter steam and cooks faster.", "story": "Inside the cooker, steam cannot escape freely. Pressure rises. Water and steam become hotter than in an open pot, speeding cooking reactions and softening food.", "flow": ["Water + food", "Heat added", "Steam trapped", "Pressure rises", "Food cooks faster"], "concepts": {"Math": "Compare cooking time and fuel use.", "Physics": "Pressure, temperature, steam, heat transfer.", "Chemistry": "Cooking changes starches and proteins; softening occurs faster at higher temperature.", "Biology": "Food becomes easier to digest when properly cooked."}, "where": ["Home cooking", "Canteens", "Autoclaves", "High-altitude cooking", "Fuel-saving kitchens"], "activity": {"title": "Cooking time explorer", "prompt": "Change pressure and food amount. Predict time.", "knobs": [{"label": "Pressure level", "min": 1, "max": 10, "value": 7, "unit": "level"}, {"label": "Food amount", "min": 1, "max": 10, "value": 5, "unit": "cups"}], "rule": "pressure"}, "challenge": {"question": "Why does food cook faster in a pressure cooker?", "options": ["It becomes colder", "Steam temperature can become higher", "No heat is used", "Food disappears"], "answer": 1, "explain": "Higher pressure raises the boiling point, allowing hotter steam and water to transfer heat faster."}, "experiment": "Observe cooker use only with an adult. Do not open, touch, or experiment with a pressure cooker while hot or pressurized.", "links": ["Physics: pressure and heat", "Chemistry: cooking changes", "Biology: digestion", "Math: time comparison"]}, {"id": "spectacles-vision", "title": "How Spectacles Help Vision", "icon": "👓", "band": "6-8", "place": "Body + Health", "level": "Explorer", "hook": "How can a piece of curved glass help someone see clearly?", "subjects": ["Physics", "Biology", "Math"], "bigIdea": "Lenses bend light so the image focuses correctly on the retina. The eye and the lens work together as an optical system.", "story": "When light from a book enters the eye, it must focus on the retina. If focus happens before or behind the retina, spectacles adjust the light path.", "flow": ["Light from object", "Lens bends light", "Eye focuses", "Retina receives image", "Brain interprets"], "concepts": {"Math": "Curvature, distance, simple ray diagrams.", "Physics": "Refraction, convex and concave lenses, focus.", "Chemistry": "Lens materials are designed for clarity and durability.", "Biology": "Eye parts: cornea, lens, retina, optic nerve."}, "where": ["Spectacles", "Cameras", "Magnifying glass", "Microscopes", "Projectors"], "activity": {"title": "Focus explorer", "prompt": "Change object distance and lens strength. Predict clarity.", "knobs": [{"label": "Object distance", "min": 1, "max": 10, "value": 5, "unit": "level"}, {"label": "Lens strength", "min": 1, "max": 10, "value": 5, "unit": "level"}], "rule": "vision"}, "challenge": {"question": "What is the main job of spectacle lenses?", "options": ["Stop all light", "Bend light to improve focus", "Make the eye larger", "Turn light into sound"], "answer": 1, "explain": "Spectacle lenses refract light so the eye can focus images more clearly on the retina."}, "experiment": "Use a magnifying glass with adult guidance to observe printed letters. Never use lenses to focus sunlight toward eyes, skin, paper, or flammable material.", "links": ["Physics: light and refraction", "Biology: eye", "Math: geometry of rays"]}, {"id": "food-spoilage", "title": "Why Food Spoils", "icon": "🍞", "band": "6-8", "place": "Kitchen + Health", "level": "Explorer", "hook": "Why does cooked food spoil faster in heat and stay fresh longer in a refrigerator?", "subjects": ["Biology", "Chemistry", "Physics", "Math"], "bigIdea": "Microbes grow faster in warm, moist conditions. Refrigeration slows biological and chemical processes but does not make food permanently safe.", "story": "A bowl of cooked food left outside in warm weather changes smell and texture. In the refrigerator, the same food changes more slowly.", "flow": ["Cooked food", "Warm + moist air", "Microbes multiply", "Smell/texture changes", "Safety decision"], "concepts": {"Math": "Compare time outside vs refrigerated; read expiry dates.", "Physics": "Cooling slows particle movement and heat-dependent processes.", "Chemistry": "Food components undergo chemical changes; oxidation may occur.", "Biology": "Bacteria, fungi, and hygiene affect food safety."}, "where": ["Lunch boxes", "Refrigerators", "Food packaging", "Restaurants", "Preservation methods"], "activity": {"title": "Freshness risk explorer", "prompt": "Change temperature and time outside. Estimate spoilage risk.", "knobs": [{"label": "Temperature", "min": 1, "max": 10, "value": 7, "unit": "level"}, {"label": "Time outside", "min": 1, "max": 10, "value": 4, "unit": "hours"}], "rule": "spoilage"}, "challenge": {"question": "Why does a refrigerator help food last longer?", "options": ["It kills every microbe instantly", "It slows microbial growth and reactions", "It adds sugar to food", "It removes all atoms"], "answer": 1, "explain": "Low temperature slows many microbial and chemical processes, delaying spoilage."}, "experiment": "Compare a sealed dry biscuit and a moist food item visually over time only with adult supervision. Do not smell closely or taste spoiled food.", "links": ["Biology: microbes", "Chemistry: food changes", "Physics: cooling", "Math: time and date reading"]}, {"id": "electricity-bill", "title": "Electricity Bill Calculator", "icon": "💡", "band": "9-10", "place": "Home", "level": "Advanced", "hook": "How does using a fan, light, geyser, or AC become a number on the electricity bill?", "subjects": ["Physics", "Math", "Chemistry"], "bigIdea": "Electrical energy consumption depends on power and time. Units on the bill usually represent kilowatt-hours.", "story": "A 1000 W appliance used for 1 hour consumes 1 kWh. Smaller appliances use less energy, but long usage still adds up.", "flow": ["Appliance power", "Usage time", "Energy consumed", "Units counted", "Cost estimated"], "concepts": {"Math": "Multiplication, unit conversion, cost calculation.", "Physics": "Power, energy, electricity, kWh.", "Chemistry": "Battery chemistry and fuel sources may store or produce energy.", "Biology": "Comfort choices affect sleep, health, and heat stress."}, "where": ["Home bills", "School energy audits", "Appliance labels", "Solar planning", "Budget decisions"], "activity": {"title": "Monthly cost explorer", "prompt": "Change power and daily use. Estimate monthly units.", "knobs": [{"label": "Power", "min": 50, "max": 2000, "value": 500, "unit": "W"}, {"label": "Daily use", "min": 1, "max": 12, "value": 4, "unit": "hours"}], "rule": "electricity"}, "challenge": {"question": "Which formula estimates electrical energy in kWh?", "options": ["Power in kW × time in hours", "Power in W + time in minutes", "Voltage only", "Cost divided by room size"], "answer": 0, "explain": "Energy in kWh is calculated by multiplying power in kilowatts by usage time in hours."}, "experiment": "Read appliance wattage labels with an adult. Do not open appliances, sockets, plugs, meters, or wires.", "links": ["Physics: electricity and power", "Math: multiplication and units", "Environmental science: energy saving"]}, {"id": "solar-panel-home", "title": "Solar Panel at Home", "icon": "☀️", "band": "9-10", "place": "Home + Environment", "level": "Advanced", "hook": "How can sunlight become electricity for lights, fans, or charging?", "subjects": ["Physics", "Math", "Chemistry", "Biology"], "bigIdea": "Solar panels convert light energy into electrical energy. Output depends on sunlight, area, angle, weather, and efficiency.", "story": "Panels on a roof receive sunlight. Cells convert part of the light into electricity. Batteries may store energy for later use.", "flow": ["Sunlight", "Panel area + angle", "Electricity generated", "Battery/grid use", "Energy decision"], "concepts": {"Math": "Area, percentage efficiency, daily energy estimate.", "Physics": "Light energy, electrical energy, circuits.", "Chemistry": "Battery storage uses chemical processes.", "Biology": "Clean energy can reduce pollution that affects health and ecosystems."}, "where": ["Rooftop solar", "Solar streetlights", "Calculators", "Satellites", "Solar water pumps"], "activity": {"title": "Solar output explorer", "prompt": "Change sunlight and panel area. Estimate useful output.", "knobs": [{"label": "Sunlight", "min": 1, "max": 10, "value": 7, "unit": "level"}, {"label": "Panel area", "min": 1, "max": 10, "value": 4, "unit": "m²"}], "rule": "solar"}, "challenge": {"question": "Which factor usually increases solar electricity generation?", "options": ["More shade", "Larger panel area in good sunlight", "Dust-covered panel", "Panel kept inside a cupboard"], "answer": 1, "explain": "More exposed panel area receiving good sunlight can generate more electricity, assuming similar efficiency."}, "experiment": "Observe sunlight direction on the roof or balcony from a safe place. Do not climb roofs or touch solar wiring without trained adults.", "links": ["Physics: energy conversion", "Math: area and percentage", "Chemistry: batteries", "Biology: pollution and health"]}, {"id": "road-safety", "title": "Road Safety and Braking", "icon": "🚦", "band": "9-10", "place": "Road", "level": "Advanced", "hook": "Why does a faster vehicle need more distance to stop safely?", "subjects": ["Physics", "Math", "Biology"], "bigIdea": "Stopping distance depends on reaction time, speed, friction, road condition, and brake effectiveness.", "story": "A driver sees an obstacle. The brain reacts, the foot presses the brake, tyres grip the road, and the vehicle slows. Higher speed greatly increases stopping distance.", "flow": ["See danger", "Reaction time", "Brake force", "Tyre-road friction", "Vehicle stops"], "concepts": {"Math": "Distance, speed, proportional reasoning, graph reading.", "Physics": "Motion, inertia, friction, deceleration.", "Chemistry": "Tyre material and road surface affect grip; fuel combustion powers vehicles.", "Biology": "Eyes, brain, nerves, and muscles control reaction time."}, "where": ["Traffic rules", "Helmet awareness", "Vehicle design", "School zones", "Rainy road driving"], "activity": {"title": "Stopping distance explorer", "prompt": "Change speed and road grip. Estimate risk.", "knobs": [{"label": "Speed", "min": 10, "max": 100, "value": 40, "unit": "km/h"}, {"label": "Road grip", "min": 1, "max": 10, "value": 7, "unit": "level"}], "rule": "road"}, "challenge": {"question": "Why is overspeeding dangerous?", "options": ["It reduces stopping distance", "It increases stopping distance and impact energy", "It removes friction", "It makes reaction time zero"], "answer": 1, "explain": "Higher speed increases the distance needed to react and brake, and it also increases collision energy."}, "experiment": "Use a toy car on safe surfaces to compare rolling distance from gentle and stronger pushes. Never test road safety concepts in traffic.", "links": ["Physics: motion and friction", "Math: graphs and speed", "Biology: reaction time"]}, {"id": "exercise-body", "title": "Human Body During Exercise", "icon": "🏃", "band": "9-10", "place": "Body + Sports", "level": "Advanced", "hook": "Why do breathing and heart rate increase when we run or climb stairs?", "subjects": ["Biology", "Chemistry", "Physics", "Math"], "bigIdea": "Muscles need more energy during exercise. Respiration uses oxygen and glucose to release energy, while the heart and lungs transport oxygen faster.", "story": "You start running. Muscles work harder. Breathing speeds up. The heart pumps faster. Sweat helps cooling.", "flow": ["Exercise starts", "Muscles need energy", "Breathing increases", "Heart rate rises", "Heat managed by sweat"], "concepts": {"Math": "Count pulse rate, compare before and after exercise, plot recovery time.", "Physics": "Work, energy, heat loss, motion.", "Chemistry": "Cellular respiration releases energy from glucose using oxygen.", "Biology": "Heart, lungs, muscles, blood, sweat glands."}, "where": ["Sports training", "Health tracking", "Yoga and breathing", "Fitness watches", "Medical checkups"], "activity": {"title": "Heart-rate response explorer", "prompt": "Change exercise intensity and rest time. Predict recovery.", "knobs": [{"label": "Exercise intensity", "min": 1, "max": 10, "value": 6, "unit": "level"}, {"label": "Rest time", "min": 0, "max": 10, "value": 3, "unit": "min"}], "rule": "exercise"}, "challenge": {"question": "Why does breathing increase during exercise?", "options": ["Muscles need more oxygen", "The body needs less energy", "The lungs stop working", "Sweat turns into oxygen"], "answer": 0, "explain": "Working muscles need more oxygen for respiration, so breathing and heart rate rise to supply it."}, "experiment": "Count pulse before and after 20 safe jumping jacks if medically suitable. Stop if dizzy or uncomfortable. Ask an adult if unsure.", "links": ["Biology: respiration and circulation", "Chemistry: glucose energy", "Physics: work and heat", "Math: data tracking"]}, {"id": "air-pollution-lungs", "title": "Air Pollution and Lungs", "icon": "🌫️", "band": "9-10", "place": "City + Environment", "level": "Advanced", "hook": "How can smoke, dust, and gases affect breathing and health?", "subjects": ["Chemistry", "Biology", "Physics", "Math"], "bigIdea": "Air pollution contains gases and particles. Particle size, concentration, exposure time, and body response determine health risk.", "story": "On a polluted day, the air may contain fine particles and gases. The nose filters some particles, but smaller particles can reach deeper parts of the lungs.", "flow": ["Pollution source", "Particles + gases", "Air movement", "Breathing exposure", "Health response"], "concepts": {"Math": "Read AQI, compare values, interpret charts.", "Physics": "Particle movement, airflow, filtration by masks.", "Chemistry": "Pollutant gases, smoke composition, reactions in air.", "Biology": "Nose, trachea, lungs, alveoli, inflammation."}, "where": ["Traffic areas", "Construction sites", "Indoor smoke", "Air purifiers", "Public health reports"], "activity": {"title": "Exposure risk explorer", "prompt": "Change pollution level and exposure time. Estimate risk.", "knobs": [{"label": "Pollution level", "min": 1, "max": 10, "value": 6, "unit": "level"}, {"label": "Outdoor time", "min": 1, "max": 10, "value": 4, "unit": "hours"}], "rule": "pollution"}, "challenge": {"question": "Why can very small particles be more concerning?", "options": ["They may reach deeper into lungs", "They are always nutritious", "They turn into oxygen", "They are too large to inhale"], "answer": 0, "explain": "Fine particles can travel deeper into the respiratory system than larger dust particles."}, "experiment": "Compare dust collected on white paper near an open window and inside a closed drawer for a day. Do not inhale dust or collect samples near unsafe roads.", "links": ["Chemistry: gases and particles", "Biology: respiratory system", "Physics: filtration", "Math: AQI data"]}, {"id": "mobile-phone-heating", "title": "Why Phones Heat Up", "icon": "📱", "band": "9-10", "place": "Technology", "level": "Advanced", "hook": "Why does a phone become warm during gaming, charging, or video calls?", "subjects": ["Physics", "Chemistry", "Math"], "bigIdea": "A phone converts electrical energy into useful work, light, sound, radio signals, and waste heat. Batteries use chemical processes to store and release energy.", "story": "During heavy use, the processor works harder, the screen glows, wireless signals transmit, and the battery supplies current. Some energy becomes heat.", "flow": ["Battery energy", "Processor work", "Screen + signals", "Waste heat", "Cooling by air/body"], "concepts": {"Math": "Compare battery percentage, usage time, and charging rate.", "Physics": "Electric current, energy conversion, heat transfer.", "Chemistry": "Battery charging and discharging depend on chemical reactions.", "Biology": "Heat near skin and eyes affects comfort; breaks reduce strain."}, "where": ["Gaming", "Video calls", "Charging", "Laptop heating", "Power banks"], "activity": {"title": "Phone heat explorer", "prompt": "Change screen brightness and processor load. Estimate heat level.", "knobs": [{"label": "Brightness", "min": 1, "max": 10, "value": 7, "unit": "level"}, {"label": "Processing load", "min": 1, "max": 10, "value": 8, "unit": "level"}], "rule": "phone"}, "challenge": {"question": "Which action usually reduces phone heating?", "options": ["Increase brightness and play heavy games while charging", "Close heavy apps and reduce brightness", "Cover the phone with a blanket", "Keep it under a pillow"], "answer": 1, "explain": "Reducing workload and brightness lowers energy use, which can reduce heat generation."}, "experiment": "Observe battery percentage drop during 10 minutes of low and high brightness use. Do not overheat, open, puncture, or modify any battery/device.", "links": ["Physics: electricity and heat", "Chemistry: batteries", "Math: percentage and rate"]}];
+    const SUBJECTS = ['All','Math','Physics','Chemistry','Biology'];
+    const BANDS = ['All','1-3','4-5','6-8','9-10'];
+    let state = { band: 'All', subject: 'All', search: '', selected: MODULES[0].id };
+
+    const subjectClass = (s) => s.toLowerCase();
+    const subjectIcon = (s) => ({Math:'📐', Physics:'⚙️', Chemistry:'⚗️', Biology:'🧬'}[s] || '🔎');
+
+    function qs(id){ return document.getElementById(id); }
+    function escapeHtml(value){ return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
+
+    function initFilters(){
+      qs('bandFilters').innerHTML = BANDS.map(b => `<button class="filter-btn ${state.band===b?'active':''}" data-band="${b}">${b==='All'?'All Classes':'Class '+b}</button>`).join('');
+      qs('subjectFilters').innerHTML = SUBJECTS.map(s => `<button class="filter-btn ${state.subject===s?'active':''}" data-subject="${s}">${s==='All'?'All Subjects':subjectIcon(s)+' '+s}</button>`).join('');
+      qs('bandFilters').addEventListener('click', e => { if(e.target.dataset.band){ state.band=e.target.dataset.band; render(); }});
+      qs('subjectFilters').addEventListener('click', e => { if(e.target.dataset.subject){ state.subject=e.target.dataset.subject; render(); }});
+      qs('searchBox').addEventListener('input', e => { state.search=e.target.value.trim().toLowerCase(); render(); });
+    }
+
+    function filteredModules(){
+      return MODULES.filter(m => {
+        const bandOk = state.band === 'All' || m.band === state.band;
+        const subjectOk = state.subject === 'All' || m.subjects.includes(state.subject);
+        const hay = [m.title,m.hook,m.place,m.bigIdea,m.subjects.join(' '),m.where.join(' ')].join(' ').toLowerCase();
+        const searchOk = !state.search || hay.includes(state.search);
+        return bandOk && subjectOk && searchOk;
+      });
+    }
+
+    function renderList(items){
+      qs('countText').textContent = `${items.length} scenario${items.length===1?'':'s'} available`;
+      if(!items.length){
+        qs('moduleList').innerHTML = `<div class="empty-state">No scenario matched. Try another class, subject, or keyword.</div>`;
+        return;
+      }
+      if(!items.some(m => m.id === state.selected)) state.selected = items[0].id;
+      qs('moduleList').innerHTML = items.map(m => `
+        <button class="module-card ${m.id===state.selected?'active':''}" onclick="selectModule('${m.id}')">
+          <div class="module-card-top">
+            <span class="module-icon">${m.icon}</span>
+            <span>
+              <h4>${escapeHtml(m.title)}</h4>
+              <p>${escapeHtml(m.hook)}</p>
+            </span>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Class ${m.band}</span>
+            <span class="tag">${escapeHtml(m.place)}</span>
+            ${m.subjects.map(s => `<span class="tag ${subjectClass(s)}">${subjectIcon(s)} ${s}</span>`).join('')}
+          </div>
+        </button>
+      `).join('');
+    }
+
+    window.selectModule = function(id){
+      state.selected = id;
+      render();
+      qs('mainContent').focus({preventScroll:true});
+    }
+
+    function selectedModule(){ return MODULES.find(m => m.id === state.selected) || MODULES[0]; }
+
+    function renderDetail(m){
+      qs('moduleDetail').innerHTML = `
+        <div class="module-hero">
+          <div>
+            <span class="scenario-badge">${m.icon} ${escapeHtml(m.place)} · Class ${m.band} · ${escapeHtml(m.level)}</span>
+            <div class="module-title">
+              <span class="big-icon">${m.icon}</span>
+              <h2>${escapeHtml(m.title)}</h2>
+            </div>
+            <p class="hook"><strong>Life question:</strong> ${escapeHtml(m.hook)}</p>
+            <div class="big-idea"><strong>Big idea:</strong> ${escapeHtml(m.bigIdea)}</div>
+            <p class="hook" style="font-size:16px;"><strong>Story:</strong> ${escapeHtml(m.story)}</p>
+            <div class="tag-row" aria-label="Connected subjects">
+              ${m.subjects.map(s => `<span class="tag ${subjectClass(s)}">${subjectIcon(s)} ${s}</span>`).join('')}
+            </div>
+          </div>
+          <div class="life-board">
+            <div>
+              <div class="scene"><span class="scene-icon">${m.icon}</span><span><h3>Daily Life Explorer</h3><p>${escapeHtml(m.hook)}</p></span></div>
+              <div class="board-links">${m.links.slice(0,4).map(x => `<div class="board-link">${escapeHtml(x)}</div>`).join('')}</div>
+            </div>
+            <p><strong>Learning move:</strong> observe → connect → test safely → explain clearly.</p>
+          </div>
+        </div>`;
+    }
+
+    function renderConceptMap(m){
+      qs('conceptMap').innerHTML = `
+        <div class="section-title"><div><h2>Concept connection map</h2><p>The signature view of this lab: one real situation connected to multiple subject ideas.</p></div></div>
+        <div class="concept-map">
+          ${m.flow.map((node, i) => `<div class="map-node"><small>Step ${i+1}</small><strong>${escapeHtml(node)}</strong></div>`).join('')}
+        </div>`;
+    }
+
+    function renderSubjectLenses(m){
+      const ordered = ['Math','Physics','Chemistry','Biology'];
+      qs('subjectLenses').innerHTML = `
+        <div class="section-title"><div><h2>Subject-wise explanation</h2><p>Same scenario, four learning lenses. Some scenarios emphasize fewer subjects, but the connections are still visible.</p></div></div>
+        <div class="lens-grid">
+          ${ordered.map(s => `<article class="lens-card ${subjectClass(s)}"><h4>${subjectIcon(s)} ${s}</h4><p>${escapeHtml(m.concepts[s] || 'This subject is not the main focus in this scenario, but it may appear indirectly in real life.')}</p></article>`).join('')}
+        </div>`;
+    }
+
+    function renderActivity(m){
+      const knobs = m.activity.knobs;
+      qs('activity').innerHTML = `
+        <div class="section-title"><div><h2>Try it: ${escapeHtml(m.activity.title)}</h2><p>${escapeHtml(m.activity.prompt)}</p></div></div>
+        <div class="activity-panel">
+          <div class="activity-card">
+            <h3>Prediction console</h3>
+            <p>Move the sliders. The result is not a laboratory calculation; it is a guided intuition builder for students.</p>
+            <div id="activityResult" class="result-meter"></div>
+          </div>
+          <div class="knob-card">
+            ${knobs.map((k, i) => `
+              <div class="range-row">
+                <div class="range-head"><label for="knob${i}">${escapeHtml(k.label)}</label><span id="knobValue${i}">${k.value} ${escapeHtml(k.unit)}</span></div>
+                <input id="knob${i}" type="range" min="${k.min}" max="${k.max}" value="${k.value}" data-index="${i}" data-unit="${escapeHtml(k.unit)}" />
+              </div>`).join('')}
+          </div>
+        </div>`;
+      knobs.forEach((_, i) => qs('knob'+i).addEventListener('input', updateActivity));
+      updateActivity();
+    }
+
+    function updateActivity(){
+      const m = selectedModule();
+      const values = m.activity.knobs.map((_, i) => Number(qs('knob'+i).value));
+      m.activity.knobs.forEach((k, i) => qs('knobValue'+i).textContent = `${values[i]} ${k.unit}`);
+      const [a,b] = values;
+      let title = 'Balanced observation';
+      let text = 'Change one variable at a time and explain what changed.';
+      let score = 0;
+      switch(m.activity.rule){
+        case 'lemonade': score = a - b; title = score > 1 ? 'Sweeter taste' : score < -1 ? 'Sourer taste' : 'Balanced taste'; text = 'Sugar increases sweetness; lemon increases sourness. Ratio controls taste.'; break;
+        case 'ice': score = a*1.5 - b; title = score > 6 ? 'Fast melting' : score > 1 ? 'Medium melting' : 'Slow melting'; text = 'More warmth speeds melting; bigger ice takes longer.'; break;
+        case 'plant': score = Math.min(a,b) - Math.max(0, b-8); title = score >= 6 ? 'Healthy growth zone' : score >= 3 ? 'Needs adjustment' : 'Poor growth risk'; text = 'Plants need enough light and water, but too much or too little water can harm them.'; break;
+        case 'shadow': score = b*10/(a+1); title = a > 7 ? 'Shorter shadow' : a > 4 ? 'Medium shadow' : 'Long shadow'; text = 'A higher Sun angle usually creates a shorter shadow.'; break;
+        case 'bicycle': score = a*2 + b; title = score > 16 ? 'Very high effort' : score > 8 ? 'Moderate effort' : 'Easy ride'; text = 'Slope and load increase the force your muscles must provide.'; break;
+        case 'boiling': score = b*2 - a; title = score <= 0 ? 'Faster boiling' : score < 8 ? 'Medium heating time' : 'Slower boiling'; text = 'More heat and less water generally reduce time to boil.'; break;
+        case 'filter': score = a*2 - b; title = score > 3 ? 'Clearer output likely' : score > -3 ? 'Partly clear' : 'Poor clarity'; text = 'More suitable layers can trap more visible particles, but microbes may remain.'; break;
+        case 'pressure': score = b*2 - a*1.4; title = score < 0 ? 'Faster cooking' : score < 8 ? 'Moderate cooking time' : 'Slower cooking'; text = 'Higher pressure helps raise cooking temperature; more food needs more heat.'; break;
+        case 'vision': score = Math.abs(a-b); title = score <= 1 ? 'Better focus match' : score <= 4 ? 'Partly clear' : 'Blurry risk'; text = 'Clear vision needs the lens correction to match the eye and object distance.'; break;
+        case 'spoilage': score = a + b; title = score > 15 ? 'High spoilage risk' : score > 9 ? 'Medium risk' : 'Lower risk'; text = 'Warmth and time outside increase microbial growth risk.'; break;
+        case 'electricity': const monthly = (a/1000)*b*30; title = `${monthly.toFixed(1)} kWh/month`; text = 'Energy equals power in kilowatts multiplied by time in hours.'; break;
+        case 'solar': score = a*b; title = score > 65 ? 'High solar potential' : score > 30 ? 'Medium potential' : 'Low potential'; text = 'More sunlight and larger exposed panel area increase possible output.'; break;
+        case 'road': score = (a*a)/(b*80); title = score > 12 ? 'High stopping risk' : score > 5 ? 'Moderate stopping risk' : 'Lower stopping risk'; text = 'Speed strongly increases stopping distance; better grip helps braking.'; break;
+        case 'exercise': score = a*2 - b; title = score > 14 ? 'High body demand' : score > 6 ? 'Moderate body demand' : 'Recovering'; text = 'Higher intensity raises demand; rest time helps heart rate recover.'; break;
+        case 'pollution': score = a+b; title = score > 15 ? 'High exposure risk' : score > 9 ? 'Medium exposure risk' : 'Lower exposure risk'; text = 'Risk rises with pollution level and exposure duration.'; break;
+        case 'phone': score = a+b; title = score > 15 ? 'High heating risk' : score > 9 ? 'Warm phone likely' : 'Lower heating'; text = 'Brightness and processing load increase energy use and waste heat.'; break;
+      }
+      qs('activityResult').innerHTML = `<strong>${escapeHtml(title)}</strong><span>${escapeHtml(text)}</span>`;
+    }
+
+    function renderChallenge(m){
+      qs('challenge').innerHTML = `
+        <div class="section-title"><div><h2>Mini decision challenge</h2><p>Students answer like a practical problem solver, not only a textbook reader.</p></div></div>
+        <div class="callout">
+          <h3>${escapeHtml(m.challenge.question)}</h3>
+          <div class="quiz-options">
+            ${m.challenge.options.map((o,i) => `<button class="quiz-option" onclick="answerChallenge(${i})">${String.fromCharCode(65+i)}. ${escapeHtml(o)}</button>`).join('')}
+          </div>
+          <div id="quizFeedback" class="feedback"></div>
+        </div>`;
+    }
+
+    window.answerChallenge = function(index){
+      const m = selectedModule();
+      const opts = [...document.querySelectorAll('.quiz-option')];
+      opts.forEach((btn, i) => {
+        btn.classList.remove('correct','wrong');
+        if(i === m.challenge.answer) btn.classList.add('correct');
+        if(i === index && i !== m.challenge.answer) btn.classList.add('wrong');
+      });
+      const ok = index === m.challenge.answer;
+      const box = qs('quizFeedback');
+      box.classList.add('show');
+      box.innerHTML = `<strong>${ok ? 'Correct.' : 'Not quite.'}</strong> ${escapeHtml(m.challenge.explain)}`;
+    }
+
+    function renderRealWorld(m){
+      qs('realWorld').innerHTML = `
+        <div class="section-title"><div><h2>Where you see this + safe home activity</h2><p>Practical transfer is the purpose of this lab.</p></div></div>
+        <div class="two-col">
+          <div class="callout">
+            <h3>Where you see this</h3>
+            <ul class="where-list">${m.where.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>
+          </div>
+          <div class="callout">
+            <h3>Try safely</h3>
+            <p style="color:#475467; line-height:1.58; margin:0 0 12px;">${escapeHtml(m.experiment)}</p>
+            <div class="tag-row">${m.links.map(l => `<span class="tag">${escapeHtml(l)}</span>`).join('')}</div>
+          </div>
+        </div>`;
+    }
+
+    function render(){
+      initActiveButtons();
+      const items = filteredModules();
+      renderList(items);
+      const m = selectedModule();
+      renderDetail(m);
+      renderConceptMap(m);
+      renderSubjectLenses(m);
+      renderActivity(m);
+      renderChallenge(m);
+      renderRealWorld(m);
+    }
+
+    function initActiveButtons(){
+      document.querySelectorAll('[data-band]').forEach(btn => btn.classList.toggle('active', btn.dataset.band === state.band));
+      document.querySelectorAll('[data-subject]').forEach(btn => btn.classList.toggle('active', btn.dataset.subject === state.subject));
+    }
+
+    initFilters();
+    render();
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

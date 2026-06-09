@@ -1,0 +1,10 @@
+{
+  "name": "Life Concepts Lab v1.4.1 Final Polish",
+  "short_name": "Life Lab",
+  "description": "Real-life STEM application lab for Class 1–10 with 60 scenarios, concept ladders, explanation modes, visual reasoning, investigation planner, cross-lab links, and assessment tools.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f4ed",
+  "theme_color": "#b45309",
+  "icons": []
+}
